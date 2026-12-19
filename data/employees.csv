@@ -1,0 +1,22 @@
+name,email,bank_account,department,role,salary
+Aisha Tan,aisha@example.test,SG001,Engineering,Engineer,92000
+Ben Lim,ben@example.test,SG002,Engineering,Engineer,98000
+Chloe Goh,chloe@example.test,SG003,Engineering,Engineer,105000
+Daniel Lee,daniel@example.test,SG004,Engineering,Engineer,96000
+Ethan Ng,ethan@example.test,SG005,Engineering,Manager,128000
+Farah Ali,farah@example.test,SG006,Sales,Associate,65000
+Gavin Tan,gavin@example.test,SG007,Sales,Associate,68000
+Hana Ong,hana@example.test,SG008,Sales,Associate,70000
+Isaac Koh,isaac@example.test,SG009,Sales,Manager,102000
+Jia Wei,jia@example.test,SG010,Sales,Associate,72000
+Khalid Noor,khalid@example.test,SG011,Operations,Analyst,62000
+Lina Tan,lina@example.test,SG012,Operations,Analyst,66000
+Marcus Teo,marcus@example.test,SG013,Operations,Manager,94000
+Nadia Rahman,nadia@example.test,SG014,Operations,Analyst,68000
+Owen Chua,owen@example.test,SG015,Operations,Analyst,64000
+Priya Nair,priya@example.test,SG016,Marketing,Designer,73000
+Qin Yi,qin@example.test,SG017,Marketing,Designer,76000
+Ravi Kumar,ravi@example.test,SG018,Marketing,Manager,108000
+Siti Aminah,siti@example.test,SG019,Marketing,Specialist,71000
+Tom Wong,tom@example.test,SG020,Marketing,Specialist,74000
+Uma Iyer,uma@example.test,SG021,Executive,CEO,240000
