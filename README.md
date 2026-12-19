@@ -1,69 +1,92 @@
-# HackSprint SG starter kit ðŸŽ„
+# GhostFile
 
-Beginner-friendly starter code for **Daytona HackSprint Singapore: End of Year Hack** (19 Dec 2026),
-hosted by AI Builders with NUS StartIT (NUS Computing Technopreneurship Society). One tiny working example per sponsor, plus a combo that joins them.
+**Share the answer, not the file.**
 
-> New to coding? Follow the steps in order. Each script is short and has comments.
+GhostFile is a hackathon prototype that turns a confidential CSV into a temporary, policy-controlled answer service. Recipients can receive approved aggregate insights, but cannot download raw data or ask questions that disclose individuals.
 
-## 1. Get your credits
+## Run locally
 
-| Sponsor | Claim |
-|---|---|
-| Daytona | https://qr.mohdaslam.dev/r/hs-daytona |
-| Nosana | https://qr.mohdaslam.dev/r/hs-nosana |
-| Qwen Cloud | https://qr.mohdaslam.dev/r/hs-qwen |
-| Alook | alook.ai, code on the Alook credits slide |
-
-## 2. Set up (5 minutes)
-
-You need Python 3.10+ and Git. For Alook you also need Node.js 22.12+.
-
-```bash
-git clone https://github.com/TeckTinkerere/hacksprint-sg-starter.git
-cd hacksprint-sg-starter
-python -m venv .venv
-# Windows:      .venv\Scripts\activate
-# Mac / Linux:  source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # Windows: copy .env.example .env
+```powershell
+.\.venv\Scripts\python.exe app.py
 ```
 
-Open `.env` and paste your keys. **Never commit `.env` or share your keys.**
+Open http://127.0.0.1:5000. The demo starts without cloud credentials, but sponsor features activate automatically when their `.env` variables are present.
 
-```bash
-python 00_check_setup.py
+## Demo flow
+
+1. In **Owner Policy**, keep the minimum privacy cohort at `5` and apply the policy.
+2. In **Privacy Rehearsal**, show that the single-person Executive department is risky.
+3. Ask `What is the average salary by department?` to show an allowed aggregate.
+4. Ask `What is the average salary in Executive?` to show small-group suppression.
+5. Ask `Who earns the most?` to show identity protection.
+6. Show the **GhostSeal Audit Trail** with hash-chained decision receipts.
+
+## Project files
+
+| File or folder | Purpose |
+| --- | --- |
+| `app.py` | HTTP server, deterministic privacy enforcement, sponsor calls, and audit log. |
+| `templates/index.html` | GhostFile owner and recipient demo interface. |
+| `static/app.js` | Calls GhostFile APIs and renders policy, review, answer, and audit states. |
+| `static/style.css` | Responsive presentation styling. |
+| `data/employees.csv` | Synthetic payroll data; never use real sensitive information in the demo. |
+| `data/audit.jsonl` | Runtime audit receipts; ignored by Git. |
+| `common.py` | Shared Qwen, Daytona, and Nosana client helpers from the starter kit. |
+| `GHOSTFILE_ALOOK_TEAM.md` | Ready-to-paste Alook roles, prompts, endpoint map, and demo hand-off. |
+| `04_alook.md` | Starter-kit instructions for Alook. |
+| `.env.example` | Sponsor-key template; copy it to `.env` and never commit `.env`. |
+
+## API endpoints
+
+| Endpoint | Method | What it does |
+| --- | --- | --- |
+| `/` | `GET` | Serves the GhostFile demo UI. |
+| `/api/overview` | `GET` | Returns the current policy, detected risks, and sponsor status. |
+| `/api/policy` | `POST` | Updates the minimum privacy cohort and optionally asks Qwen to explain it. |
+| `/api/query` | `POST` | Runs GhostGuard review, deterministic enforcement, and approved-query execution. |
+| `/api/audit` | `GET` | Returns recent SHA-256 hash-chained decision receipts. |
+
+## Sponsor integration
+
+### Daytona â€” isolated execution
+
+For an approved aggregate query, GhostFile creates a sandbox, runs the approved aggregate payload, and deletes the sandbox.
+
+```env
+DAYTONA_API_KEY=your-daytona-key
 ```
 
-## 3. Try each sponsor
+### Qwen Cloud â€” policy copilot
 
-| Step | File | What it does |
-|---|---|---|
-| 1 | `01_qwen_hello.py` | Ask a Qwen model a question |
-| 2 | `02_daytona_run_code.py` | Run Python in a safe Daytona sandbox |
-| 3 | `03_nosana_chat.py` | Chat with an open model on Nosana GPUs |
-| 4 | `04_alook.md` | Start Alook and build your agent team |
-| 5 | `05_combo_code_runner.py` | Qwen writes code, Daytona runs it, Nosana explains |
+When the owner applies a policy, Qwen can produce a concise explanation.
 
-```bash
-python 01_qwen_hello.py "Give me 3 hackathon ideas about food waste"
-python 05_combo_code_runner.py "What is the 30th Fibonacci number?"
+```env
+QWEN_API_KEY=your-qwen-key
+QWEN_MODEL=qwen-plus
 ```
 
-## 4. Pick an idea
+### Nosana â€” GhostGuard reviewer
 
-See [IDEAS.md](IDEAS.md). Teams that use more sponsors well stand out to judges.
+Nosana runs an independent model that reviews every recipient question for privacy risk. GhostFile still uses deterministic rules as the final access-control authority.
 
-## Troubleshooting
+```env
+NOSANA_API_KEY=nos_your-key
+NOSANA_BASE_URL=https://inference.nosana.com/v1
+NOSANA_MODEL=qwen/qwen3.8-27b
+```
 
-- **`[missing] ..._API_KEY`**: paste that key into `.env`.
-- **401 / unauthorized**: the key is wrong or has no credits yet. Check you redeemed your credits.
-- **Qwen model not found**: change `QWEN_MODEL` in `.env` to a model listed in your Qwen Cloud console.
-- **Nosana model not found**: set `NOSANA_MODEL` to the exact model name in your Nosana dashboard.
-- **`pip` not found on Windows**: use `python -m pip install -r requirements.txt`.
-- Still stuck? Ask a mentor or the host. That's what we're here for.
+### Alook â€” agent collaboration
 
-## Stay in the loop
+After starting Alook, create the `#ghostfile-control-room` channel and add the Policy Agent, GhostGuard Agent, Reviewer Agent, and Demo Agent from `GHOSTFILE_ALOOK_TEAM.md`.
 
-AI Builders: Instagram & X [@theaibuilders](https://www.instagram.com/theaibuilders/) · [LinkedIn](https://www.linkedin.com/company/theaibuilders) · [TikTok](https://www.tiktok.com/@theaibuildersdev) · [YouTube](https://www.youtube.com/@aibuildersdev) · Upcoming events: https://qr.mohdaslam.dev/r/aib-events
+```powershell
+npx @alook/app onboard
+```
 
-Not official sponsor code. Check each sponsor's docs for the latest details.
+## Privacy model
+
+GhostFile does not allow an LLM to authorize access. A model may propose or review a policy, but the deterministic application code enforces aggregate-only results, blocked direct identifiers and raw exports, a minimum group-size threshold, blocked individual requests, and an append-only hash-chained audit trail.
+
+## Important note
+
+This is a demo prototype, not a production data-security system. Use only synthetic data for the hackathon. A production version would require authentication, authorization, encrypted storage, a durable database, comprehensive query parsing, rate limiting, and independent security review.
